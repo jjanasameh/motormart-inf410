@@ -46,6 +46,11 @@
     background-color: var(--mm-concrete);
 }
 
+/* Odoo's accent colour block (default purple) uses the palette instead */
+#wrapwrap > main .o_cc4 {
+    background-color: var(--mm-asphalt);
+}
+
 #wrapwrap h1,
 #wrapwrap h2,
 #wrapwrap h3,
@@ -64,24 +69,21 @@
     outline-offset: 2px;
 }
 
-/* 3. Header (desktop and mobile bars) */
+/* 3. Header (desktop and mobile bars): white, so the logo keeps its colours */
 #wrapwrap header .navbar {
-    background-color: var(--mm-asphalt);
+    background-color: #FFFFFF;
     border-bottom: 4px solid var(--mm-amber);
-    /* The cart and search icons inherit their colour from here */
-    color: #FFFFFF;
+    color: var(--mm-asphalt);
 }
 
 #wrapwrap header .navbar .nav-link,
-#wrapwrap header .navbar .navbar-nav a:not(.btn):not(.dropdown-item),
-#wrapwrap header .navbar .o_navlink_background,
-#wrapwrap header .navbar .o_navlink_background_hover {
-    color: #FFFFFF;
+#wrapwrap header .navbar .navbar-nav a:not(.btn):not(.dropdown-item) {
+    color: var(--mm-asphalt);
 }
 
 #wrapwrap header .navbar .nav-link:hover,
 #wrapwrap header .navbar .nav-link.active {
-    color: var(--mm-amber);
+    color: var(--mm-red);
 }
 
 #wrapwrap header .top_menu .nav-link {
@@ -91,38 +93,7 @@
 }
 
 #wrapwrap header .o_navlink_background {
-    background-color: rgba(255, 255, 255, 0.12);
-}
-
-/* Draw the logo in white so it stays visible on the dark bar.
-   Remove this rule if the team uploads a logo that already suits dark. */
-#wrapwrap header .navbar-brand img {
-    filter: brightness(0) invert(1);
-}
-
-/* The "hamburger" icon on phones is dark by default */
-#wrapwrap header .navbar-toggler-icon {
-    filter: invert(1);
-}
-
-#wrapwrap header .btn-outline-secondary {
-    color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-/* The slide-in phone menu is dark too, so its white links stay readable.
-   Drop-down lists stay light, so they get dark text back. */
-#wrapwrap header .o_navbar_mobile {
-    background-color: var(--mm-asphalt);
-    color: #FFFFFF;
-}
-
-#wrapwrap header .o_navbar_mobile .btn-close {
-    filter: invert(1);
-}
-
-#wrapwrap header .dropdown-menu {
-    color: var(--mm-asphalt);
+    background-color: var(--mm-concrete);
 }
 
 /* 4. Buttons: Bootstrap 5 reads these variables for every button state */
@@ -261,6 +232,13 @@
 
 #wrapwrap footer a:not(.btn):not(.rounded-circle):hover {
     color: var(--mm-amber);
+}
+
+/* A logo placed in the footer gets a white plate, so its dark lettering stays readable */
+#wrapwrap footer img[src*="/logo"] {
+    background-color: #FFFFFF;
+    border-radius: var(--mm-radius);
+    padding: 0.5rem 0.75rem;
 }
 
 /* 8. Phones and small tablets (Bootstrap's "lg" breakpoint is 992px) */
