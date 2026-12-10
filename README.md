@@ -1,0 +1,35 @@
+# MotorMart Auto Parts – INF410 Phase 2
+
+Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts).
+
+## What is inside
+| Path | Purpose |
+|---|---|
+| `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, CSS, app icon |
+| `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
+
+## Setup (same as Labs 7–8)
+```bash
+cd ~/odoo20/custom_addons
+git clone <this-repo-url> motormart
+```
+Add the folder to `addons_path` in `~/odoo20.conf`:
+```
+addons_path = ~/odoo20/addons,~/odoo20/odoo/addons,~/odoo20/custom_addons,~/odoo20/custom_addons/motormart
+```
+Restart Odoo from PyCharm → Apps → Update Apps List → install **MotorMart Auto Parts**.
+
+## Sync data from the cloud store
+```bash
+export CLOUD_URL=https://edu-miu21.odoo.com CLOUD_DB=edu-miu21 CLOUD_USER=<login> CLOUD_KEY=<api key>
+export LOCAL_DB=<local db> LOCAL_USER=admin LOCAL_PASSWORD=<password>
+python3 scripts/sync_from_cloud.py
+```
+Never commit passwords or API keys.
+
+## Team workflow
+Each member works on a branch named after their task, then opens a pull request into `main`.
+
+## Screenshots (tested on Odoo 20.0)
+![Car models list](docs/car_models_list.png)
+![Car model form](docs/car_model_form.png)

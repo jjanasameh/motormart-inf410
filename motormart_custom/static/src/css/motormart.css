@@ -1,0 +1,8 @@
+/* MotorMart dark list header (class set on <list class="mm_header">) */
+.mm_header thead,
+.mm_header thead tr,
+.mm_header thead th {
+    background: #16181D !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+}

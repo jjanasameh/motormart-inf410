@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vehicle_hyundai_elantra" model="motormart.vehicle">
+        <field name="make">Hyundai</field><field name="name">Elantra</field>
+        <field name="year_from">2016</field><field name="year_to">2024</field>
+        <field name="state">active</field>
+    </record>
+    <record id="vehicle_toyota_corolla" model="motormart.vehicle">
+        <field name="make">Toyota</field><field name="name">Corolla</field>
+        <field name="year_from">2014</field><field name="year_to">2025</field>
+        <field name="state">active</field>
+    </record>
+    <record id="vehicle_kia_sportage" model="motormart.vehicle">
+        <field name="make">Kia</field><field name="name">Sportage</field>
+        <field name="year_from">2017</field><field name="year_to">2025</field>
+        <field name="body_type">suv</field><field name="state">active</field>
+    </record>
+</odoo>

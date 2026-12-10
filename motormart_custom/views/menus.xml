@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="motormart_menu_root" name="MotorMart" sequence="10"
+              web_icon="motormart_custom,static/description/icon.png"/>
+    <menuitem id="motormart_menu_parts" name="Auto Parts" parent="motormart_menu_root"
+              action="motormart_product_action" sequence="10"/>
+    <menuitem id="motormart_menu_vehicles" name="Car Models" parent="motormart_menu_root"
+              action="motormart_vehicle_action" sequence="20"/>
+</odoo>

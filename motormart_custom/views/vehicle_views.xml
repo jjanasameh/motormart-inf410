@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="motormart_vehicle_list" model="ir.ui.view">
+        <field name="name">motormart.vehicle.list</field>
+        <field name="model">motormart.vehicle</field>
+        <field name="arch" type="xml">
+            <list class="mm_header">
+                <field name="make"/>
+                <field name="name"/>
+                <field name="year_from" options="{'enable_formatting': false}"/>
+                <field name="year_to" options="{'enable_formatting': false}"/>
+                <field name="body_type"/>
+                <field name="product_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="motormart_vehicle_form" model="ir.ui.view">
+        <field name="name">motormart.vehicle.form</field>
+        <field name="model">motormart.vehicle</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_archive_vehicle" type="object" string="Archive" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar" options="{'clickable': 1}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1 class="d-flex gap-2"><field name="make" placeholder="Make"/><field name="name" placeholder="Model"/></h1>
+                    </div>
+                    <group>
+                        <group string="Years">
+                            <field name="year_from" options="{'enable_formatting': false}"/>
+                            <field name="year_to" options="{'enable_formatting': false}"/>
+                        </group>
+                        <group string="Details">
+                            <field name="body_type"/>
+                            <field name="product_count"/>
+                        </group>
+                    </group>
+                    <group string="Compatible Parts">
+                        <field name="product_ids" widget="many2many_tags" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="motormart_vehicle_search" model="ir.ui.view">
+        <field name="name">motormart.vehicle.search</field>
+        <field name="model">motormart.vehicle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="make"/>
+                <field name="name"/>
+                <filter name="active_state" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="suv" string="SUV" domain="[('body_type', '=', 'suv')]"/>
+                <filter name="group_make" string="Make" context="{'group_by': 'make'}"/>
+                <filter name="group_body" string="Body Type" context="{'group_by': 'body_type'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="motormart_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Car Models</field>
+        <field name="res_model">motormart.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
