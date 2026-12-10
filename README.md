@@ -8,7 +8,14 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 | `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, CSS, app icon |
 | `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
 
-## Setup (same as Labs 7–8)
+## Quick start with Docker Desktop (Windows / Mac)
+1. Download this repo (Code → Download ZIP) and extract it.
+2. Open a terminal in the extracted folder and run `docker compose up -d`.
+3. Open http://localhost:8069, create a database, then Apps → search **MotorMart** → Activate.
+
+Stop it with `docker compose down`.
+
+## Setup on the Ubuntu VM (same as Labs 7–8)
 ```bash
 cd ~/odoo20/custom_addons
 git clone <this-repo-url> motormart
