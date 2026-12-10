@@ -9,6 +9,7 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 | `motormart_custom/controllers/parts_finder.py` | **Parts Finder** website page (`/parts-finder`): pick car + year, see only parts that fit (business logic in `models/vehicle.py`) |
 | `motormart_custom/static/src/css/motormart_website.css` | Styling for the Parts Finder page |
 | `motormart_theme/` | Website theme (tasks 7 and 8): colour palette, CSS, fonts and favicon |
+| `motormart_dashboard/` | Bonus dashboards: top-selling products and abandoned cart recovery (**MotorMart → Dashboards**) |
 | `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
 
 ## Quick start with Docker Desktop (Windows / Mac)

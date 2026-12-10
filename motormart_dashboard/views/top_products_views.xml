@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-selling products, built on Odoo's sales analysis (confirmed orders only) -->
+    <record id="top_products_graph" model="ir.ui.view">
+        <field name="name">motormart.top.products.graph</field>
+        <field name="model">sale.report</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <graph string="Top-Selling Products" type="bar" order="DESC" stacked="0">
+                <field name="product_tmpl_id"/>
+                <field name="product_uom_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="top_products_pivot" model="ir.ui.view">
+        <field name="name">motormart.top.products.pivot</field>
+        <field name="model">sale.report</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <pivot string="Top-Selling Products">
+                <field name="product_tmpl_id" type="row"/>
+                <field name="product_uom_qty" type="measure"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="top_products_search" model="ir.ui.view">
+        <field name="name">motormart.top.products.search</field>
+        <field name="model">sale.report</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <filter name="website_orders" string="Website Orders" domain="[('website_id', '!=', False)]"/>
+                <filter name="order_date" string="Order Date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="top_products_action" model="ir.actions.act_window">
+        <field name="name">Top-Selling Products</field>
+        <field name="res_model">sale.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <!-- Delivery fees are service lines, so they are left out -->
+        <field name="domain">[('state', '=', 'sale'), ('product_tmpl_id.type', '!=', 'service')]</field>
+        <field name="context">{'search_default_website_orders': 1}</field>
+        <field name="search_view_id" ref="top_products_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('top_products_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('top_products_pivot')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No confirmed website sales yet</p>
+        </field>
+    </record>
+</odoo>

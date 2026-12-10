@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Abandoned carts with a button that opens Odoo's recovery email -->
+    <record id="abandoned_cart_list" model="ir.ui.view">
+        <field name="name">motormart.abandoned.cart.list</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_order"/>
+                <field name="mm_hours_waiting"/>
+                <field name="cart_quantity"/>
+                <field name="amount_total" sum="Total at risk"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="cart_recovery_email_sent" string="Reminder Sent"/>
+                <button name="action_recovery_email_send" type="object" string="Send Reminder"
+                        invisible="cart_recovery_email_sent"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="abandoned_cart_graph" model="ir.ui.view">
+        <field name="name">motormart.abandoned.cart.graph</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <graph string="Abandoned Cart Value" type="bar" order="DESC">
+                <field name="partner_id"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="abandoned_cart_search" model="ir.ui.view">
+        <field name="name">motormart.abandoned.cart.search</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="to_remind" string="Reminder to Send" domain="[('cart_recovery_email_sent', '=', False)]"/>
+                <filter name="reminded" string="Reminder Sent" domain="[('cart_recovery_email_sent', '=', True)]"/>
+                <group>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_date" string="Cart Date" context="{'group_by': 'date_order:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="abandoned_cart_action" model="ir.actions.act_window">
+        <field name="name">Abandoned Carts</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="domain">[('is_abandoned_cart', '=', True)]</field>
+        <field name="search_view_id" ref="abandoned_cart_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('abandoned_cart_list')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('abandoned_cart_graph')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No abandoned carts</p>
+        </field>
+    </record>
+</odoo>
