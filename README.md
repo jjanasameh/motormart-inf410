@@ -10,7 +10,7 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 | `motormart_custom/static/src/css/motormart_website.css` | Styling for the Parts Finder page |
 | `motormart_theme/` | Website theme (tasks 7 and 8): colour palette, CSS, fonts and favicon |
 | `motormart_dashboard/` | Bonus dashboards: top-selling products and abandoned cart recovery (**MotorMart → Dashboards**) |
-| `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
+| `scripts/sync_from_cloud.py` | JSON-2 integration: copies the shop catalogue from the cloud store into the local database |
 
 ## Quick start with Docker Desktop (Windows / Mac)
 1. Download this repo (Code → Download ZIP) and extract it.
@@ -31,12 +31,13 @@ addons_path = ~/odoo20/addons,~/odoo20/odoo/addons,~/odoo20/custom_addons,~/odoo
 Restart Odoo from PyCharm → Apps → Update Apps List → install **MotorMart Auto Parts** and **MotorMart Website Theme**.
 
 ## Sync data from the cloud store
+With your local Odoo running:
 ```bash
-export CLOUD_URL=https://edu-miu21.odoo.com CLOUD_DB=edu-miu21 CLOUD_USER=<login> CLOUD_KEY=<api key>
-export LOCAL_DB=<local db> LOCAL_USER=admin LOCAL_PASSWORD=<password>
 python3 scripts/sync_from_cloud.py
 ```
-Never commit passwords or API keys.
+It asks for an API key from the cloud store and one from your local Odoo, then
+copies categories, variants, products, pictures and published status over the
+JSON-2 API. The cloud store is only read. Never commit passwords or API keys.
 
 ## Team workflow
 Each member works on a branch named after their task, then opens a pull request into `main`.
