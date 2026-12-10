@@ -1,5 +1,5 @@
 /*
- * MotorMart "Garage workshop" theme.
+ * MotorMart "Showroom" theme: graphite, warm ivory, ruby red and champagne gold.
  * Loaded on website pages only (web.assets_frontend).
  * Most rules start with #wrapwrap (the website page wrapper) so they are more
  * specific than Odoo's own rules without needing !important.
@@ -27,23 +27,29 @@
 
 /* 2. Palette and base page */
 :root {
-    --mm-asphalt: #16181D;
-    --mm-red: #D7262E;
-    --mm-red-dark: #AE1B22;
-    --mm-amber: #F2A900;
-    --mm-steel: #5B6270;
-    --mm-concrete: #F4F5F7;
-    --mm-line: #D9DCE1;
-    --mm-radius: 4px;
-    --mm-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --mm-asphalt: #121316;
+    --mm-red: #BC1F2E;
+    --mm-red-dark: #8E1420;
+    --mm-gold: #B99A62;
+    --mm-gold-light: #D9C393;
+    --mm-steel: #6B6A68;
+    --mm-ivory: #F8F6F2;
+    --mm-line: #E8E3DA;
+    --mm-radius: 2px;
+    --mm-shadow: 0 1px 2px rgba(18, 19, 22, 0.04), 0 8px 24px rgba(18, 19, 22, 0.06);
+    --mm-shadow-lift: 0 18px 44px rgba(18, 19, 22, 0.14);
+    --mm-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --mm-heading: 'Barlow', Arial, sans-serif;
+    --mm-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
 #wrapwrap {
     font-family: 'Barlow', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 #wrapwrap > main {
-    background-color: var(--mm-concrete);
+    background-color: var(--mm-ivory);
 }
 
 /* Odoo's accent colour block (default purple) uses the palette instead */
@@ -51,6 +57,7 @@
     background-color: var(--mm-asphalt);
 }
 
+/* Headings: widely spaced capitals */
 #wrapwrap h1,
 #wrapwrap h2,
 #wrapwrap h3,
@@ -58,22 +65,38 @@
 #wrapwrap h5,
 #wrapwrap h6 {
     font-family: var(--mm-heading);
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+}
+
+/* A short gold rule under the main title of a page */
+#wrapwrap > main .s_title h1::after,
+#wrapwrap > main .s_title h2::after,
+#wrapwrap > main .s_title h3::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin: 0.8rem auto 0;
+    background-color: var(--mm-gold);
 }
 
 #wrapwrap a:focus-visible,
 #wrapwrap button:focus-visible,
 #wrapwrap input:focus-visible {
-    outline: 3px solid var(--mm-amber);
-    outline-offset: 2px;
+    outline: 2px solid var(--mm-gold);
+    outline-offset: 3px;
 }
 
 /* 3. Header (desktop and mobile bars): white, so the logo keeps its colours */
 #wrapwrap header .navbar {
     background-color: #FFFFFF;
-    border-bottom: 4px solid var(--mm-amber);
+    border-bottom: 1px solid var(--mm-gold);
+    box-shadow: 0 6px 24px rgba(18, 19, 22, 0.05);
     color: var(--mm-asphalt);
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
 }
 
 #wrapwrap header .navbar .nav-link,
@@ -87,18 +110,48 @@
 }
 
 #wrapwrap header .top_menu .nav-link {
-    font-family: var(--mm-heading);
-    font-size: 1.15rem;
+    position: relative;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
+/* Gold underline that grows from the middle */
+#wrapwrap header .top_menu .nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.2rem;
+    height: 1px;
+    background-color: var(--mm-gold);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--mm-ease);
+}
+
+#wrapwrap header .top_menu .nav-link:hover::before,
+#wrapwrap header .top_menu .nav-link.active::before {
+    transform: scaleX(1);
+}
+
 #wrapwrap header .o_navlink_background {
-    background-color: var(--mm-concrete);
+    background-color: var(--mm-ivory);
 }
 
 /* 4. Buttons: Bootstrap 5 reads these variables for every button state */
 #wrapwrap .btn {
     border-radius: var(--mm-radius);
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+/* Quiet buttons (home page, header "Sign in", category tiles) */
+#wrapwrap .btn-secondary,
+#wrapwrap .btn-outline-secondary {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 #wrapwrap .btn-primary {
@@ -116,9 +169,9 @@
     background-color: var(--btn-bg);
     border-color: var(--btn-border-color);
     color: var(--btn-color);
-    font-family: var(--mm-heading);
-    font-size: 1.1rem;
-    letter-spacing: 0.04em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
@@ -126,6 +179,7 @@
     background-color: var(--btn-hover-bg);
     border-color: var(--btn-hover-border-color);
     color: var(--btn-hover-color);
+    box-shadow: 0 8px 20px rgba(142, 20, 32, 0.28);
 }
 
 /* Secondary actions (wishlist, "Continue shopping", breadcrumb) */
@@ -183,25 +237,33 @@
 #wrapwrap .oe_product .oe_product_cart {
     background-color: #FFFFFF;
     border: 1px solid var(--mm-line);
-    border-top: 4px solid var(--mm-line);
     border-radius: var(--mm-radius);
+    box-shadow: var(--mm-shadow);
     overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    transition: border-color 0.35s, box-shadow 0.35s var(--mm-ease), transform 0.35s var(--mm-ease);
 }
 
 #wrapwrap .oe_product .oe_product_cart:hover,
 #wrapwrap .oe_product .oe_product_cart:focus-within {
-    border-top-color: var(--mm-red);
-    box-shadow: 0 10px 24px rgba(22, 24, 29, 0.14);
-    transform: translateY(-3px);
+    border-color: var(--mm-gold);
+    box-shadow: var(--mm-shadow-lift);
+    transform: translateY(-4px);
+}
+
+#wrapwrap .oe_product .oe_product_image_link img {
+    transition: transform 0.6s var(--mm-ease);
+}
+
+#wrapwrap .oe_product .oe_product_cart:hover .oe_product_image_link img {
+    transform: scale(1.04);
 }
 
 #wrapwrap .oe_product .o_wsale_product_information {
-    padding: 0.5rem 0.9rem 0.9rem;
+    padding: 1rem 1.15rem 1.2rem;
 }
 
 #wrapwrap .o_wsale_products_item_title {
-    font-size: 1.35rem;
+    font-size: 0.98rem;
 }
 
 #wrapwrap .o_wsale_products_item_title a {
@@ -211,12 +273,32 @@
 #wrapwrap .product_price,
 #wrapwrap .product_price .oe_price {
     color: var(--mm-red);
+    letter-spacing: 0.02em;
+}
+
+/* Product page: larger, calmer title */
+#wrapwrap #product_details h1 {
+    font-size: 1.9rem;
+}
+
+#wrapwrap #product_details h1::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin-top: 0.9rem;
+    background-color: var(--mm-gold);
+}
+
+#wrapwrap .form-control,
+#wrapwrap .form-select {
+    border-radius: var(--mm-radius);
 }
 
 /* 6. Cart: header badge, cart page and order summary */
 #wrapwrap .my_cart_quantity.badge {
-    background-color: var(--mm-amber) !important; /* beats Bootstrap's .bg-primary !important */
-    color: var(--mm-asphalt);
+    background-color: var(--mm-red) !important; /* beats Bootstrap's .bg-primary !important */
+    color: #FFFFFF;
 }
 
 #wrapwrap .oe_website_sale .o_cart_product,
@@ -224,16 +306,31 @@
     background-color: #FFFFFF;
     border: 1px solid var(--mm-line);
     border-radius: var(--mm-radius);
+    box-shadow: var(--mm-shadow);
 }
 
 #wrapwrap .oe_website_sale .o_cart_product {
-    border-left: 4px solid var(--mm-red);
-    margin-bottom: 0.75rem;
-    padding: 0.75rem;
+    margin-bottom: 0.9rem;
+    padding: 1rem;
 }
 
 #wrapwrap .oe_website_sale .o_total_card {
-    border-top: 4px solid var(--mm-asphalt);
+    border-top: 2px solid var(--mm-gold);
+}
+
+/* Home page picture tiles: a slow zoom on hover */
+#wrapwrap .s_ecomm_categories_showcase_block,
+#wrapwrap .s_dynamic_snippet_category_list article {
+    overflow: hidden;
+}
+
+#wrapwrap .s_dynamic_snippet_category_list article {
+    transition: box-shadow 0.35s var(--mm-ease), transform 0.35s var(--mm-ease);
+}
+
+#wrapwrap .s_dynamic_snippet_category_list article:hover {
+    box-shadow: var(--mm-shadow-lift);
+    transform: translateY(-4px);
 }
 
 /* 7. Footer */
@@ -245,7 +342,7 @@
 }
 
 #wrapwrap footer.o_footer {
-    border-top: 4px solid var(--mm-red);
+    border-top: 1px solid var(--mm-gold);
 }
 
 #wrapwrap footer h5,
@@ -259,7 +356,7 @@
 }
 
 #wrapwrap footer a:not(.btn):not(.rounded-circle):hover {
-    color: var(--mm-amber);
+    color: var(--mm-gold-light);
 }
 
 /* A logo placed in the footer gets a white plate, so its dark lettering stays readable */
@@ -269,10 +366,29 @@
     padding: 0.5rem 0.75rem;
 }
 
+/* The team's Parts Finder page uses the same colours */
+#wrapwrap .mm-finder {
+    --mm-dark: var(--mm-asphalt);
+    --mm-grey: var(--mm-ivory);
+}
+
+/* Visitors who ask their device for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+    #wrapwrap *,
+    #wrapwrap *::before {
+        transition: none !important;
+    }
+}
+
 /* 8. Phones and small tablets (Bootstrap's "lg" breakpoint is 992px) */
 @media (max-width: 991.98px) {
     #wrapwrap .o_wsale_products_item_title {
-        font-size: 1.1rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+    }
+
+    #wrapwrap #product_details h1 {
+        font-size: 1.5rem;
     }
 
     #wrapwrap .oe_product .o_wsale_product_information {

@@ -4,9 +4,9 @@
 // replaces the default purple everywhere instead of one selector at a time.
 // theme.css keeps the layout and styling; keep both files' colours in step.
 $o-user-color-palette: map-merge($o-user-color-palette, (
-    'o-color-1': #D7262E, // brake red: primary
-    'o-color-2': #F2A900, // hazard amber: secondary
-    'o-color-3': #F4F5F7, // concrete: light background
+    'o-color-1': #BC1F2E, // ruby red: primary
+    'o-color-2': #B99A62, // champagne gold: secondary
+    'o-color-3': #F8F6F2, // warm ivory: light background
     'o-color-4': #FFFFFF, // white
-    'o-color-5': #16181D, // asphalt: dark background
+    'o-color-5': #121316, // graphite: dark background
 ));
