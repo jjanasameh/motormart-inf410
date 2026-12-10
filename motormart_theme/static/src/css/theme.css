@@ -1,0 +1,298 @@
+/*
+ * MotorMart "Garage workshop" theme.
+ * Loaded on website pages only (web.assets_frontend).
+ * Most rules start with #wrapwrap (the website page wrapper) so they are more
+ * specific than Odoo's own rules without needing !important.
+ */
+
+/* 1. Fonts: Barlow, SIL Open Font License (static/fonts/OFL.txt) */
+@font-face {
+    font-family: 'Barlow';
+    src: url('/motormart_theme/static/fonts/Barlow-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('/motormart_theme/static/fonts/Barlow-SemiBold.ttf') format('truetype');
+    font-weight: 600 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('/motormart_theme/static/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+/* 2. Palette and base page */
+:root {
+    --mm-asphalt: #16181D;
+    --mm-red: #D7262E;
+    --mm-red-dark: #AE1B22;
+    --mm-amber: #F2A900;
+    --mm-steel: #5B6270;
+    --mm-concrete: #F4F5F7;
+    --mm-line: #D9DCE1;
+    --mm-radius: 4px;
+    --mm-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+#wrapwrap {
+    font-family: 'Barlow', Arial, sans-serif;
+}
+
+#wrapwrap > main {
+    background-color: var(--mm-concrete);
+}
+
+#wrapwrap h1,
+#wrapwrap h2,
+#wrapwrap h3,
+#wrapwrap h4,
+#wrapwrap h5,
+#wrapwrap h6 {
+    font-family: var(--mm-heading);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+#wrapwrap a:focus-visible,
+#wrapwrap button:focus-visible,
+#wrapwrap input:focus-visible {
+    outline: 3px solid var(--mm-amber);
+    outline-offset: 2px;
+}
+
+/* 3. Header (desktop and mobile bars) */
+#wrapwrap header .navbar {
+    background-color: var(--mm-asphalt);
+    border-bottom: 4px solid var(--mm-amber);
+    /* The cart and search icons inherit their colour from here */
+    color: #FFFFFF;
+}
+
+#wrapwrap header .navbar .nav-link,
+#wrapwrap header .navbar .navbar-nav a:not(.btn):not(.dropdown-item),
+#wrapwrap header .navbar .o_navlink_background,
+#wrapwrap header .navbar .o_navlink_background_hover {
+    color: #FFFFFF;
+}
+
+#wrapwrap header .navbar .nav-link:hover,
+#wrapwrap header .navbar .nav-link.active {
+    color: var(--mm-amber);
+}
+
+#wrapwrap header .top_menu .nav-link {
+    font-family: var(--mm-heading);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+}
+
+#wrapwrap header .o_navlink_background {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Draw the logo in white so it stays visible on the dark bar.
+   Remove this rule if the team uploads a logo that already suits dark. */
+#wrapwrap header .navbar-brand img {
+    filter: brightness(0) invert(1);
+}
+
+/* The "hamburger" icon on phones is dark by default */
+#wrapwrap header .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+#wrapwrap header .btn-outline-secondary {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* The slide-in phone menu is dark too, so its white links stay readable.
+   Drop-down lists stay light, so they get dark text back. */
+#wrapwrap header .o_navbar_mobile {
+    background-color: var(--mm-asphalt);
+    color: #FFFFFF;
+}
+
+#wrapwrap header .o_navbar_mobile .btn-close {
+    filter: invert(1);
+}
+
+#wrapwrap header .dropdown-menu {
+    color: var(--mm-asphalt);
+}
+
+/* 4. Buttons: Bootstrap 5 reads these variables for every button state */
+#wrapwrap .btn {
+    border-radius: var(--mm-radius);
+}
+
+#wrapwrap .btn-primary {
+    --btn-bg: var(--mm-red);
+    --btn-border-color: var(--mm-red);
+    --btn-color: #FFFFFF;
+    --btn-hover-bg: var(--mm-red-dark);
+    --btn-hover-border-color: var(--mm-red-dark);
+    --btn-hover-color: #FFFFFF;
+    --btn-active-bg: var(--mm-red-dark);
+    --btn-active-border-color: var(--mm-red-dark);
+    --btn-active-color: #FFFFFF;
+    --btn-disabled-bg: var(--mm-steel);
+    --btn-disabled-border-color: var(--mm-steel);
+    background-color: var(--btn-bg);
+    border-color: var(--btn-border-color);
+    color: var(--btn-color);
+    font-family: var(--mm-heading);
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#wrapwrap .btn-primary:hover {
+    background-color: var(--btn-hover-bg);
+    border-color: var(--btn-hover-border-color);
+    color: var(--btn-hover-color);
+}
+
+/* Secondary actions (wishlist, "Continue shopping", breadcrumb) */
+#wrapwrap .btn-outline-primary {
+    --btn-color: var(--mm-red);
+    --btn-border-color: var(--mm-red);
+    --btn-hover-bg: var(--mm-red);
+    --btn-hover-border-color: var(--mm-red);
+    --btn-active-bg: var(--mm-red-dark);
+    --btn-active-border-color: var(--mm-red-dark);
+    color: var(--btn-color);
+    border-color: var(--btn-border-color);
+}
+
+#wrapwrap .btn-outline-primary:hover {
+    color: #FFFFFF;
+    background-color: var(--mm-red);
+}
+
+#wrapwrap > main .breadcrumb a,
+#wrapwrap > main .o_total_card a:not(.btn-primary),
+#wrapwrap > main .o_cart_product .btn-link {
+    color: var(--mm-red-dark);
+}
+
+/* 5. Shop product cards */
+#wrapwrap .oe_product .oe_product_cart {
+    background-color: #FFFFFF;
+    border: 1px solid var(--mm-line);
+    border-top: 4px solid var(--mm-line);
+    border-radius: var(--mm-radius);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+#wrapwrap .oe_product .oe_product_cart:hover,
+#wrapwrap .oe_product .oe_product_cart:focus-within {
+    border-top-color: var(--mm-red);
+    box-shadow: 0 10px 24px rgba(22, 24, 29, 0.14);
+    transform: translateY(-3px);
+}
+
+#wrapwrap .oe_product .o_wsale_product_information {
+    padding: 0.5rem 0.9rem 0.9rem;
+}
+
+#wrapwrap .o_wsale_products_item_title {
+    font-size: 1.35rem;
+}
+
+#wrapwrap .o_wsale_products_item_title a {
+    color: var(--mm-asphalt);
+}
+
+#wrapwrap .product_price,
+#wrapwrap .product_price .oe_price {
+    color: var(--mm-red);
+}
+
+/* 6. Cart: header badge, cart page and order summary */
+#wrapwrap .my_cart_quantity.badge {
+    background-color: var(--mm-amber) !important; /* beats Bootstrap's .bg-primary !important */
+    color: var(--mm-asphalt);
+}
+
+#wrapwrap .oe_website_sale .o_cart_product,
+#wrapwrap .oe_website_sale .o_total_card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--mm-line);
+    border-radius: var(--mm-radius);
+}
+
+#wrapwrap .oe_website_sale .o_cart_product {
+    border-left: 4px solid var(--mm-red);
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+}
+
+#wrapwrap .oe_website_sale .o_total_card {
+    border-top: 4px solid var(--mm-asphalt);
+}
+
+/* 7. Footer */
+#wrapwrap footer.o_footer,
+#wrapwrap footer .o_footer_copyright,
+#wrapwrap footer .o_colored_level {
+    background-color: var(--mm-asphalt);
+    color: #E7E9ED;
+}
+
+#wrapwrap footer.o_footer {
+    border-top: 4px solid var(--mm-red);
+}
+
+#wrapwrap footer h5,
+#wrapwrap footer .text-muted,
+#wrapwrap footer .o_footer_copyright_name {
+    color: #FFFFFF !important; /* Bootstrap's .text-muted uses !important */
+}
+
+#wrapwrap footer a:not(.btn):not(.rounded-circle) {
+    color: #E7E9ED;
+}
+
+#wrapwrap footer a:not(.btn):not(.rounded-circle):hover {
+    color: var(--mm-amber);
+}
+
+/* 8. Phones and small tablets (Bootstrap's "lg" breakpoint is 992px) */
+@media (max-width: 991.98px) {
+    #wrapwrap .o_wsale_products_item_title {
+        font-size: 1.1rem;
+    }
+
+    #wrapwrap .oe_product .o_wsale_product_information {
+        padding: 0.4rem 0.6rem 0.6rem;
+    }
+
+    /* Larger tap targets */
+    #wrapwrap .oe_website_sale .btn-primary {
+        min-height: 44px;
+    }
+
+    #wrapwrap .oe_website_sale .o_total_card {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    /* No hover "lift" on touch screens */
+    #wrapwrap .oe_product .oe_product_cart:hover {
+        transform: none;
+    }
+
+    #wrapwrap footer {
+        text-align: center;
+    }
+
+    #wrapwrap footer ul {
+        padding-left: 0;
+    }
+}
