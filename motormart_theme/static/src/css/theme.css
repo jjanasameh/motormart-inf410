@@ -151,6 +151,34 @@
     color: var(--mm-red-dark);
 }
 
+/* Two places where Odoo writes its purple directly instead of using the palette:
+   the "Apps" tab staff see on the website, and the empty-shop screen button.
+   The tab is outside #wrapwrap, so these two rules start differently. */
+.o_frontend_to_backend_nav::before {
+    border-top-color: var(--mm-red) !important;
+    border-left-color: var(--mm-red) !important;
+}
+
+.o_frontend_to_backend_nav .o_frontend_to_backend_apps_btn {
+    background-color: var(--mm-red) !important;
+}
+
+.o_frontend_to_backend_nav .o_frontend_to_backend_apps_btn:hover,
+.o_frontend_to_backend_nav .o_frontend_to_backend_apps_btn:focus-visible {
+    background-color: var(--mm-red-dark) !important;
+}
+
+#wrapwrap .o_wsale_empty_screen_container .o_wsale_empty_screen button:last-of-type {
+    --btn-bg: var(--mm-red);
+    --btn-border-color: var(--mm-red);
+    --btn-hover-bg: var(--mm-red-dark);
+    --btn-hover-border-color: var(--mm-red-dark);
+    --btn-active-bg: var(--mm-red-dark);
+    --btn-active-border-color: var(--mm-red-dark);
+    --btn-disabled-bg: var(--mm-red);
+    --btn-disabled-border-color: var(--mm-red);
+}
+
 /* 5. Shop product cards */
 #wrapwrap .oe_product .oe_product_cart {
     background-color: #FFFFFF;

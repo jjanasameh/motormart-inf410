@@ -7,6 +7,10 @@
     'license': 'LGPL-3',
     'depends': ['website', 'website_sale'],
     'assets': {
+        # Compiled before the stylesheets, after website's own colour files
+        'web._assets_primary_variables': [
+            'motormart_theme/static/src/scss/palette.scss',
+        ],
         'web.assets_frontend': [
             'motormart_theme/static/src/css/theme.css',
         ],
