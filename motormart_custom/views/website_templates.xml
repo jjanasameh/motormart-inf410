@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="parts_finder_page" name="MotorMart Parts Finder">
+        <t t-call="website.layout">
+            <div id="wrap" class="mm-finder">
+                <section class="mm-finder-hero">
+                    <div class="container">
+                        <h1>Find parts that fit <span>your car</span></h1>
+                        <p>Choose your car model and year. We only show parts that fit it.</p>
+                        <form action="/parts-finder" method="get" class="mm-finder-form">
+                            <select name="vehicle_id" class="form-select" required="required">
+                                <option value="">Select your car...</option>
+                                <t t-foreach="vehicles" t-as="v">
+                                    <option t-att-value="v.id" t-att-selected="v == vehicle" t-out="v.display_name"/>
+                                </t>
+                            </select>
+                            <input type="number" name="year" class="form-control" placeholder="Year (e.g. 2019)"
+                                   min="1990" max="2030" t-att-value="year"/>
+                            <button type="submit" class="btn btn-primary">Find parts</button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="container py-5">
+                    <div t-if="message" class="alert alert-warning" t-out="message"/>
+                    <t t-if="parts">
+                        <h2 class="mm-finder-title">
+                            <t t-out="len(parts)"/> parts fit your <t t-out="vehicle.make"/> <t t-out="vehicle.name"/>
+                            <t t-if="year">(<t t-out="year"/>)</t>
+                        </h2>
+                        <div class="row g-4">
+                            <div t-foreach="parts" t-as="p" class="col-12 col-sm-6 col-lg-4">
+                                <div class="mm-part-card">
+                                    <img t-att-src="'/web/image/product.template/%s/image_256' % p.id" t-att-alt="p.name"/>
+                                    <div class="mm-part-body">
+                                        <h3 t-out="p.name"/>
+                                        <p class="mm-part-meta">
+                                            <t t-if="p.part_brand"><t t-out="p.part_brand"/> · </t>
+                                            <t t-out="p.warranty_months"/> months warranty
+                                        </p>
+                                        <p class="mm-part-price"><t t-out="'{:,.0f}'.format(p.list_price)"/> LE</p>
+                                        <a t-if="p.is_published" t-att-href="p.website_url" class="btn btn-primary btn-sm">View &amp; buy</a>
+                                        <span t-else="" class="badge text-bg-secondary">Available in store</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

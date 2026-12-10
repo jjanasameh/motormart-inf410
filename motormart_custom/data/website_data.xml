@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website icon (favicon) and logo saved in the database (see models/website.py) -->
+    <function model="website" name="_motormart_apply_branding"/>
+
+    <!-- "Parts Finder" link in the website main menu -->
+    <record id="menu_parts_finder" model="website.menu">
+        <field name="name">Parts Finder</field>
+        <field name="url">/parts-finder</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">15</field>
+    </record>
+</odoo>

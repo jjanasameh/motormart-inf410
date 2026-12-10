@@ -46,3 +46,18 @@ class MotorMartVehicle(models.Model):
 
     def action_archive_vehicle(self):
         self.state = 'archived'
+
+    # ---- Business logic used by the website Parts Finder ----
+    def covers_year(self, year):
+        """True if this car model was produced in the given year."""
+        self.ensure_one()
+        return self.year_from <= year <= self.year_to
+
+    def get_fitting_parts(self, year=None):
+        """Parts that fit this car (and year), sellable, cheapest first.
+        Returns an empty set when the year is outside the model's production years."""
+        self.ensure_one()
+        if year and not self.covers_year(year):
+            return self.env['product.template']
+        parts = self.product_ids.filtered(lambda p: p.sale_ok)
+        return parts.sorted('list_price')

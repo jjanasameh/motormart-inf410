@@ -1,0 +1,144 @@
+/* ===== MotorMart website theme (custom, no pre-built theme) ===== */
+:root {
+    --mm-red: #D7262E;
+    --mm-red-dark: #B01E25;
+    --mm-dark: #16181D;
+    --mm-grey: #F3F4F6;
+}
+
+/* Header */
+header#top .navbar,
+header#top {
+    background-color: var(--mm-dark) !important;
+}
+header#top .nav-link,
+header#top .navbar-brand,
+header#top .o_wsale_my_cart,
+header#top .o_wsale_my_wish,
+header#top .btn {
+    color: #FFFFFF !important;
+}
+header#top .nav-link:hover,
+header#top .nav-link.active {
+    color: var(--mm-red) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--mm-red) !important;
+    border-color: var(--mm-red) !important;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn-primary:hover {
+    background-color: var(--mm-red-dark) !important;
+    border-color: var(--mm-red-dark) !important;
+}
+
+/* Shop product cards */
+.oe_product_cart {
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.oe_product_cart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(22, 24, 29, 0.12);
+}
+.oe_product_cart .product_price,
+.oe_product_cart .oe_currency_value {
+    color: var(--mm-red);
+    font-weight: 700;
+}
+
+/* Footer */
+footer#bottom,
+footer#bottom .o_footer {
+    background-color: var(--mm-dark) !important;
+    color: #D1D5DB !important;
+}
+footer#bottom a {
+    color: #FFFFFF !important;
+}
+
+/* ===== Parts Finder page ===== */
+.mm-finder-hero {
+    background: linear-gradient(135deg, var(--mm-dark) 0%, #2A2D35 100%);
+    color: #FFFFFF;
+    padding: 64px 0;
+    text-align: center;
+}
+.mm-finder-hero h1 {
+    font-weight: 800;
+    font-size: 2.6rem;
+}
+.mm-finder-hero h1 span {
+    color: var(--mm-red);
+}
+.mm-finder-hero p {
+    color: #D1D5DB;
+    margin-bottom: 28px;
+}
+.mm-finder-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+.mm-finder-form .form-select { flex: 2 1 260px; }
+.mm-finder-form .form-control { flex: 1 1 140px; }
+.mm-finder-form .btn { flex: 0 0 auto; padding: 0 28px; }
+
+.mm-finder-title {
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+.mm-part-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-left: 5px solid var(--mm-red);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    transition: box-shadow 0.15s ease;
+}
+.mm-part-card:hover {
+    box-shadow: 0 10px 24px rgba(22, 24, 29, 0.12);
+}
+.mm-part-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: var(--mm-grey);
+}
+.mm-part-body {
+    padding: 16px 18px 20px;
+}
+.mm-part-body h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.mm-part-meta {
+    color: #6B7280;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+.mm-part-price {
+    color: var(--mm-red);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* Footer headings and copyright readable on dark background */
+footer#bottom h1, footer#bottom h2, footer#bottom h3,
+footer#bottom h4, footer#bottom h5, footer#bottom h6 {
+    color: #FFFFFF !important;
+}
+.o_footer_copyright,
+.o_footer_copyright span,
+.o_footer_copyright .o_footer_copyright_name {
+    background-color: #0E0F12 !important;
+    color: #9CA3AF !important;
+}

@@ -5,7 +5,10 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 ## What is inside
 | Path | Purpose |
 |---|---|
-| `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, CSS, app icon |
+| `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, backend CSS, app icon |
+| `motormart_custom/controllers/parts_finder.py` | **Parts Finder** website page (`/parts-finder`): pick car + year, see only parts that fit (business logic in `models/vehicle.py`) |
+| `motormart_custom/static/src/css/motormart_website.css` | Custom website theme (header, buttons, product cards, footer, Parts Finder) |
+| `motormart_custom/models/website.py` | Saves the MotorMart favicon and logo in the database |
 | `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
 
 ## Quick start with Docker Desktop (Windows / Mac)
@@ -38,5 +41,8 @@ Never commit passwords or API keys.
 Each member works on a branch named after their task, then opens a pull request into `main`.
 
 ## Screenshots (tested on Odoo 20.0)
+![Parts Finder](docs/parts_finder.png)
+![Wrong year check](docs/parts_finder_wrong_year.png)
+![Shop with MotorMart theme](docs/shop_theme.png)
 ![Car models list](docs/car_models_list.png)
 ![Car model form](docs/car_model_form.png)
