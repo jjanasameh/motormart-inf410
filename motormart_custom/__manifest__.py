@@ -1,22 +1,31 @@
 {
     'name': 'MotorMart Auto Parts',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.2.0',
     'category': 'Website/eCommerce',
-    'summary': 'Vehicle fitment for MotorMart auto parts',
-    'description': 'Stores car makes and models and links each part to the vehicles it fits.',
-    'depends': ['base', 'product'],
+    'summary': 'Vehicle fitment, and Parts Finder',
+    'description': """
+MotorMart Auto Parts
+====================
+* Car Models with workflow (Draft / Active / Archived)
+* Fitment tab on products (compatible vehicles, brand, warranty)
+* Parts Finder page on the website: choose your car and year, see the parts that fit
+""",
+    'author': 'MotorMart Team (INF410)',
+    'depends': ['base', 'product', 'website', 'website_sale'],
     'data': [
         'security/ir.access.csv',
         'data/vehicle_data.xml',
+        'data/website_data.xml',
         'views/vehicle_views.xml',
         'views/product_views.xml',
         'views/menus.xml',
+        'views/website_templates.xml',
     ],
     'assets': {
         'web.assets_backend': ['motormart_custom/static/src/css/motormart.css'],
+        'web.assets_frontend': ['motormart_custom/static/src/css/motormart_website.css'],
     },
     'application': True,
     'installable': True,
-    'author': 'MotorMart Team (INF410)',
     'license': 'LGPL-3',
 }

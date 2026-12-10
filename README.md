@@ -5,13 +5,16 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 ## What is inside
 | Path | Purpose |
 |---|---|
-| `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, CSS, app icon |
+| `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, backend CSS, app icon |
+| `motormart_custom/controllers/parts_finder.py` | **Parts Finder** website page (`/parts-finder`): pick car + year, see only parts that fit (business logic in `models/vehicle.py`) |
+| `motormart_custom/static/src/css/motormart_website.css` | Styling for the Parts Finder page |
+| `motormart_theme/` | Website theme (tasks 7 and 8): colour palette, CSS, fonts and favicon |
 | `scripts/sync_from_cloud.py` | XML-RPC integration: copies categories and products from the cloud store into the local database |
 
 ## Quick start with Docker Desktop (Windows / Mac)
 1. Download this repo (Code → Download ZIP) and extract it.
 2. Open a terminal in the extracted folder and run `docker compose up -d`.
-3. Open http://localhost:8069, create a database, then Apps → search **MotorMart** → Activate.
+3. Open http://localhost:8069, create a database, then Apps → search **MotorMart** → activate **MotorMart Auto Parts** and **MotorMart Website Theme**.
 
 Stop it with `docker compose down`.
 
@@ -24,7 +27,7 @@ Add the folder to `addons_path` in `~/odoo20.conf`:
 ```
 addons_path = ~/odoo20/addons,~/odoo20/odoo/addons,~/odoo20/custom_addons,~/odoo20/custom_addons/motormart
 ```
-Restart Odoo from PyCharm → Apps → Update Apps List → install **MotorMart Auto Parts**.
+Restart Odoo from PyCharm → Apps → Update Apps List → install **MotorMart Auto Parts** and **MotorMart Website Theme**.
 
 ## Sync data from the cloud store
 ```bash
@@ -38,5 +41,7 @@ Never commit passwords or API keys.
 Each member works on a branch named after their task, then opens a pull request into `main`.
 
 ## Screenshots (tested on Odoo 20.0)
+![Parts Finder](docs/parts_finder.png)
+![Wrong year check](docs/parts_finder_wrong_year.png)
 ![Car models list](docs/car_models_list.png)
 ![Car model form](docs/car_model_form.png)
