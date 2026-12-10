@@ -103,10 +103,20 @@ def sync_categories(cloud, local, model, extra_fields):
 
 def sync_attributes(cloud, local):
     attributes, values = {}, {}
+    cloud_values = cloud.read('product.attribute.value', ['name', 'attribute_id'])
     for row in cloud.read('product.attribute', ['name', 'display_type', 'create_variant']):
-        attributes[row['id']] = (local.find('product.attribute', [['name', '=', row['name']]])
-                                 or local.save('product.attribute', [['name', '=', row['name']]],
-                                               values_of(row, 'name', 'display_type', 'create_variant')))
+        # Several attributes can share a name (Odoo ships its own "Size"), so
+        # pick the one that already has the most of the cloud's values.
+        names = [v['name'] for v in cloud_values if v['attribute_id'][0] == row['id']]
+        candidates = local.call('product.attribute', 'search_read', fields=['id'], domain=[
+            ['name', '=', row['name']], ['id', 'not in', list(attributes.values())]])
+        if candidates:
+            attributes[row['id']] = max(candidates, key=lambda c: len(local.call(
+                'product.attribute.value', 'search_read', fields=['id'],
+                domain=[['attribute_id', '=', c['id']], ['name', 'in', names]])))['id']
+        else:
+            attributes[row['id']] = local.call('product.attribute', 'create', vals_list=[
+                values_of(row, 'name', 'display_type', 'create_variant')])[0]
     for row in cloud.read('product.attribute.value', ['name', 'attribute_id', 'html_color', 'sequence']):
         attribute = attributes[row['attribute_id'][0]]
         values[row['id']] = local.save(
