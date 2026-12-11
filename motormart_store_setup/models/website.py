@@ -45,3 +45,7 @@ class Website(models.Model):
             [('company_id', '=', company.id), ('type_tax_use', '=', 'sale'), ('amount', '=', 14)], limit=1)
         if vat and company.country_id.code == 'EG':
             carriers.product_id.taxes_id = vat
+            # The tax line on the cart shows the group name, so give 14% its own.
+            group = self.env['account.tax.group'].search(
+                [('name', '=', 'VAT 14%'), ('company_id', '=', company.id)], limit=1)
+            vat.tax_group_id = group or vat.tax_group_id.copy({'name': 'VAT 14%'})

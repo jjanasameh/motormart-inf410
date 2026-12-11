@@ -3,10 +3,10 @@ into your local Odoo 20, using Odoo's JSON-2 API on both sides.
 
 Copies: product categories, shop (website) categories, attributes and variants,
 products with their pictures, descriptions and published status, and extra
-gallery pictures. The cloud store is only ever read. Running it again updates
+gallery pictures and sales tax rates. The cloud store is only ever read. Running it again updates
 the same records instead of creating new ones.
 
-Does not copy: pages, logo, taxes, pricelists, payment, shipping or orders.
+Does not copy: pages, logo, pricelists, payment, shipping or orders.
 
 Run (Ubuntu VM):   python3 scripts/sync_from_cloud.py
 Run (Docker):      docker compose exec odoo python3 /mnt/extra-addons/scripts/sync_from_cloud.py
@@ -126,12 +126,26 @@ def sync_attributes(cloud, local):
     return attributes, values
 
 
-def sync_products(cloud, local, categories, shop_categories):
+def sync_taxes(cloud, local):
+    """Match sales taxes by rate, so prices with tax are the same on both sides."""
+    taxes = {}
+    for row in cloud.read('account.tax', ['name', 'amount', 'amount_type'],
+                          domain=[['type_tax_use', '=', 'sale']]):
+        match = [['type_tax_use', '=', 'sale'], ['amount', '=', row['amount']],
+                 ['amount_type', '=', row['amount_type']]]
+        taxes[row['id']] = (local.find('account.tax', match) or local.call(
+            'account.tax', 'create', vals_list=[{
+                **values_of(row, 'name', 'amount', 'amount_type'), 'type_tax_use': 'sale'}])[0])
+    print(f'sales taxes: {len(taxes)}')
+    return taxes
+
+
+def sync_products(cloud, local, categories, shop_categories, taxes):
     fields = ['name', 'list_price', 'compare_list_price', 'default_code', 'type', 'sale_ok',
               'is_published', 'website_sequence', 'description_sale', 'description_ecommerce',
               'website_description', 'weight']
     # Pictures are large, so they are read one product at a time.
-    rows = cloud.read('product.template', [*fields, 'categ_id', 'public_categ_ids'],
+    rows = cloud.read('product.template', [*fields, 'categ_id', 'public_categ_ids', 'taxes_id'],
                       domain=[['sale_ok', '=', True]])
     products = {}
     for row in rows:
@@ -139,6 +153,8 @@ def sync_products(cloud, local, categories, shop_categories):
         values = {**values_of(row, *fields), **values_of(picture, 'image_1920'),
                   'is_published': bool(row.get('is_published')),
                   'public_categ_ids': [[6, 0, [shop_categories[c] for c in row['public_categ_ids']]]]}
+        if 'taxes_id' in row:
+            values['taxes_id'] = [[6, 0, [taxes[t] for t in row['taxes_id'] if t in taxes]]]
         if row['categ_id']:
             values['categ_id'] = categories[row['categ_id'][0]]
         match = ([['default_code', '=', row['default_code']]] if row['default_code']
@@ -222,7 +238,8 @@ def main():
     shop_categories = sync_categories(cloud, local, 'product.public.category',
                                       ['sequence', 'image_1920', 'website_description'])
     attributes, values = sync_attributes(cloud, local)
-    products = sync_products(cloud, local, categories, shop_categories)
+    taxes = sync_taxes(cloud, local)
+    products = sync_products(cloud, local, categories, shop_categories, taxes)
     sync_variants(cloud, local, products, attributes, values)
     sync_gallery(cloud, local, products)
     print('Done.')
