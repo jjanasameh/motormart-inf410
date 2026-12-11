@@ -1,7 +1,7 @@
 {
     'name': 'MotorMart Theme',
     'summary': 'Custom website styling and favicon for the MotorMart store',
-    'version': '20.0.1.1.0',
+    'version': '20.0.2.0.0',
     'category': 'Website/eCommerce',
     'author': 'MotorMart Team (INF410)',
     'license': 'LGPL-3',

@@ -1,12 +1,11 @@
 // MotorMart colours for Odoo's own palette.
-// Odoo compiles every button, link, variant pill and carousel dot (including the
-// hover, focus and active shades) from these five colours, so setting them here
-// replaces the default purple everywhere instead of one selector at a time.
-// theme.css keeps the layout and styling; keep both files' colours in step.
+// This is a dark theme: the slots Odoo treats as "white" and "light" are set to
+// near-black, so Odoo itself computes light text, forms, menus and dialogs.
+// Keep these in step with the variables at the top of theme.css.
 $o-user-color-palette: map-merge($o-user-color-palette, (
-    'o-color-1': #BC1F2E, // ruby red: primary
-    'o-color-2': #B99A62, // champagne gold: secondary
-    'o-color-3': #F8F6F2, // warm ivory: light background
-    'o-color-4': #FFFFFF, // white
-    'o-color-5': #121316, // graphite: dark background
+    'o-color-1': #C23535, // signal red: primary
+    'o-color-2': #26262A, // gunmetal: secondary
+    'o-color-3': #161618, // raised black: alternate background
+    'o-color-4': #0C0C0D, // black: page background
+    'o-color-5': #000000, // pure black: deepest background
 ));

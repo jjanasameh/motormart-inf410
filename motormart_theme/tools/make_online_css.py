@@ -12,6 +12,7 @@ FONTS = ('https://raw.githubusercontent.com/yaseen2305547/motormart-inf410/'
 
 css = (MODULE / 'static/src/css/theme.css').read_text()
 css = css.replace('/motormart_theme/static/fonts/', FONTS)
+css = css.replace('/motormart_theme/static/src/img/', FONTS.replace('static/fonts/', 'static/src/img/'))
 target = MODULE / 'online/store_head.html'
 target.parent.mkdir(exist_ok=True)
 target.write_text(f'<!-- MotorMart theme. Delete this block to undo. -->\n<style>\n{css}</style>\n')
