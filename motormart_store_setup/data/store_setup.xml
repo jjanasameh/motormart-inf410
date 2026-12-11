@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Second delivery option: faster, only for Cairo and Giza -->
+    <record id="express_delivery_product" model="product.product">
+        <field name="name">Express Delivery</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="express_carrier" model="delivery.carrier">
+        <field name="name">Express Delivery (Cairo &amp; Giza, 24h)</field>
+        <field name="delivery_type">fixed</field>
+        <field name="product_id" ref="express_delivery_product"/>
+        <field name="country_ids" eval="[(6, 0, [ref('base.eg')])]"/>
+        <field name="is_published" eval="True"/>
+        <field name="sequence">20</field>
+    </record>
+
     <function model="website" name="_motormart_setup_store"/>
 </odoo>

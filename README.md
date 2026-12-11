@@ -8,7 +8,7 @@ Custom Odoo 20 module for the MotorMart store (wheels, brakes, engines, exhausts
 | `motormart_custom/` | Odoo 20 module: `motormart.vehicle` model (car make/model/years), a **Fitment** tab on products, list/form/search views, statusbar workflow, menus, backend CSS, app icon |
 | `motormart_custom/controllers/parts_finder.py` | **Parts Finder** website page (`/parts-finder`): pick car + year, see only parts that fit (business logic in `models/vehicle.py`) |
 | `motormart_custom/static/src/css/motormart_website.css` | Styling for the Parts Finder page |
-| `motormart_store_setup/` | Shop setup (task 1): 250 EGP delivery, cash on delivery, bank transfer, favourites list |
+| `motormart_store_setup/` | Shop setup (task 1): 250 EGP standard and express delivery (plus 14% VAT), cash on delivery, bank transfer, favourites list |
 | `motormart_theme/` | Website theme (tasks 7 and 8): colour palette, CSS, fonts and favicon |
 | `motormart_theme/online/store_head.html` | The same CSS, to paste into the Odoo Online store (built by `tools/make_online_css.py`) |
 | `motormart_dashboard/` | Bonus dashboards: top-selling products and abandoned cart recovery (**MotorMart → Dashboards**) |
